@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APNA STORE - Online Grocery Delivery System (Chandigarh)</title>
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Task 1: Header / Announcement Bar (Updated with Chandigarh Location & Indian Helpline) -->
+  <header class="bg-success text-white py-1 small">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        <span><i class="bi bi-geo-alt-fill me-1"></i> Deliver to: <strong>Chandigarh, 160017 (India)</strong></span>
+        <span class="d-none d-md-inline"><i class="bi bi-clock-fill me-1"></i> Express 2-Hour Delivery in Tricity</span>
+      </div>
+      <div>
+        <span class="fw-bold me-3"><i class="bi bi-telephone-fill me-1"></i> Toll Free: +91 1800-180-2026</span>
+        <span class="d-none d-lg-inline badge bg-light text-success fw-semibold"><i class="bi bi-person-fill me-1"></i> Developer: Parsh (ID: PARSH-2026)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Task 2: Responsive Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold text-success fs-3" href="#">
+        <i class="bi bi-basket2-fill"></i>
+        <span class="text-white">APNA</span>STORE <span class="badge bg-success-subtle text-success fs-6 fw-normal ms-1">Chandigarh</span>
+      </a>
+
+      <!-- Responsive Mobile Toggler -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#groceryNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="groceryNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#offers">Offers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact Support</a></li>
+        </ul>
+
+        <!-- Task 2: Search Bar for Grocery Search -->
+        <div class="d-flex me-lg-3 my-2 my-lg-0 flex-grow-1 flex-lg-grow-0" style="max-width: 320px;">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+            <input type="text" id="grocerySearchInput" class="form-control border-start-0 ps-0" placeholder="Search groceries, brands...">
+          </div>
+        </div>
+
+        <!-- Task 2 & 7: Cart Button Trigger -->
+        <button class="btn btn-success d-flex align-items-center gap-2 rounded-pill px-3 shadow-sm" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+          <i class="bi bi-cart3"></i> Cart
+          <span id="cartBadgeCount" class="badge bg-white text-success rounded-pill cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Task 1 & 4: Banner Section & Promotional Offer Sliders (Bootstrap Carousel) -->
+  <section id="offers" class="py-4 bg-light">
+    <div class="container">
+      <div id="offersCarousel" class="carousel slide hero-carousel shadow-sm rounded-4" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#offersCarousel" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+          
+          <!-- Banner 1: Festival Offers -->
+          <div class="carousel-item active bg-success text-white">
+            <div class="d-flex align-items-center h-100 p-4 p-md-5">
+              <div class="col-md-8 col-lg-7">
+                <span class="badge bg-warning text-dark mb-2 px-3 py-2 fw-bold rounded-pill">CHANDIGARH FESTIVAL SALE</span>
+                <h1 class="display-5 fw-bold mb-3">Up to 50% OFF Fresh Produce</h1>
+                <p class="lead mb-4">Directly harvested from Punjab & Haryana organic farms and delivered to your kitchen in Chandigarh within 2 hours!</p>
+                <a href="#products" class="btn btn-light btn-lg text-success fw-bold px-4 rounded-pill">Shop Festival Deals</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Banner 2: Combo Deals -->
+          <div class="carousel-item bg-dark text-white">
+            <div class="d-flex align-items-center h-100 p-4 p-md-5">
+              <div class="col-md-8 col-lg-7">
+                <span class="badge bg-info text-dark mb-2 px-3 py-2 fw-bold rounded-pill">TRICITY COMBO PACKS</span>
+                <h1 class="display-5 fw-bold mb-3">Weekly Household & Snack Combo Packs</h1>
+                <p class="lead mb-4">Save big on everyday essentials when you buy our specially curated family combo deals!</p>
+                <a href="#products" class="btn btn-warning btn-lg text-dark fw-bold px-4 rounded-pill">Explore Combos</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Banner 3: Discount Banners -->
+          <div class="carousel-item" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white;">
+            <div class="d-flex align-items-center h-100 p-4 p-md-5">
+              <div class="col-md-8 col-lg-7">
+                <span class="badge bg-light text-success mb-2 px-3 py-2 fw-bold rounded-pill">FREE EXPRESS DELIVERY</span>
+                <h1 class="display-5 fw-bold mb-3">Zero Delivery Charge on Orders > ₹300</h1>
+                <p class="lead mb-4">Use promo code <strong>FRESHFREE</strong> at checkout for zero shipping fees across Chandigarh, Mohali & Panchkula.</p>
+                <a href="#products" class="btn btn-light btn-lg text-success fw-bold px-4 rounded-pill">Order Fresh Today</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#offersCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#offersCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Task 3 & 6: Categories Section & Product Filtering Pills -->
+  <section id="categories" class="py-4">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Browse Grocery Categories</h2>
+        <p class="text-muted">Explore high-quality produce, dairy, snacks, beverages, and household items available in Chandigarh.</p>
+        
+        <!-- Category Filter Pills -->
+        <div class="nav nav-category justify-content-center gap-2 mt-3 flex-wrap">
+          <button class="nav-link active" onclick="filterByCategoryPill('All', this)">All Items</button>
+          <button class="nav-link" onclick="filterByCategoryPill('Fruits & Vegetables', this)"><i class="bi bi-apple me-1"></i> Fruits & Veggies</button>
+          <button class="nav-link" onclick="filterByCategoryPill('Dairy Products', this)"><i class="bi bi-cup-hot me-1"></i> Dairy</button>
+          <button class="nav-link" onclick="filterByCategoryPill('Snacks', this)"><i class="bi bi-cookie me-1"></i> Snacks</button>
+          <button class="nav-link" onclick="filterByCategoryPill('Beverages', this)"><i class="bi bi-cup-straw me-1"></i> Beverages</button>
+          <button class="nav-link" onclick="filterByCategoryPill('Household Items', this)"><i class="bi bi-house me-1"></i> Household</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Products Display with Sidebar Filters (Task 1, 3, 6, 8) -->
+  <section id="products" class="py-4 bg-light">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!-- Sidebar Filters Column (Task 6: JavaScript Product Filtering) -->
+        <div class="col-lg-3">
+          <div class="card border-0 shadow-sm rounded-4 p-3 sticky-top" style="top: 80px; z-index: 10;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold mb-0"><i class="bi bi-funnel text-success me-2"></i>Product Filters</h5>
+              <button class="btn btn-link text-success p-0 small text-decoration-none" onclick="resetGroceryFilters()">Reset All</button>
+            </div>
+
+            <!-- Task 6: JS Filter 1: Veg / Non-Veg -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold small text-muted">DIETARY PREFERENCE</label>
+              <div class="btn-group w-100" role="group">
+                <input type="radio" class="btn-check" name="dietFilter" id="dietAll" value="All" checked>
+                <label class="btn btn-outline-secondary btn-sm" for="dietAll">All</label>
+
+                <input type="radio" class="btn-check" name="dietFilter" id="dietVeg" value="Veg">
+                <label class="btn btn-outline-success btn-sm" for="dietVeg"><span class="veg-icon me-1"></span> Veg</label>
+
+                <input type="radio" class="btn-check" name="dietFilter" id="dietNonVeg" value="NonVeg">
+                <label class="btn btn-outline-danger btn-sm" for="dietNonVeg"><span class="nonveg-icon me-1"></span> Non-Veg</label>
+              </div>
+            </div>
+
+            <!-- Task 6: JS Filter 2: Category Dropdown -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold small text-muted">CATEGORY</label>
+              <select id="categorySelectFilter" class="form-select form-select-sm">
+                <!-- Dynamically populated -->
+              </select>
+            </div>
+
+            <!-- Task 6: JS Filter 3: Price Range -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label fw-semibold small text-muted mb-0">MAX PRICE</label>
+                <span id="priceRangeDisplay" class="fw-bold text-success small">₹500</span>
+              </div>
+              <input type="range" class="form-range" id="priceRangeFilter" min="10" max="500" step="10" value="500">
+            </div>
+
+            <!-- Task 6: JS Filter 4: Brand Checkboxes -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold small text-muted mb-2">BRANDS</label>
+              <div id="brandFilterContainer" class="d-flex flex-column gap-1 overflow-auto" style="max-height: 160px;">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Products Cards Grid Column (Task 1 & 3: Bootstrap Cards) -->
+        <div class="col-lg-9">
+          <div class="row g-3" id="groceryProductsContainer">
+            <!-- Dynamically rendered product cards -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Task 5: Product Details Modal -->
+  <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold">Product Information</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-5 text-center bg-light rounded-3 p-3">
+              <img id="modalProductImg" src="" alt="Product" class="img-fluid object-fit-contain" style="max-height: 180px;">
+            </div>
+            <div class="col-md-7">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span id="modalProductDiet" class="badge"></span>
+                <span id="modalProductBrand" class="badge bg-light text-dark border"></span>
+              </div>
+              <h4 id="modalProductName" class="fw-bold text-dark mb-1"></h4>
+              <p id="modalProductCategory" class="text-muted small mb-2"></p>
+              <h3 id="modalProductPrice" class="text-success fw-bold mb-3"></h3>
+              <p id="modalProductDescription" class="small text-secondary mb-3"></p>
+              
+              <!-- Quantity selector & Add to Cart -->
+              <div class="d-flex align-items-center gap-3">
+                <div class="input-group input-group-sm" style="width: 110px;">
+                  <button class="btn btn-outline-secondary" onclick="document.getElementById('modalProductQty').stepDown()">-</button>
+                  <input type="number" id="modalProductQty" class="form-control text-center" value="1" min="1" max="10">
+                  <button class="btn btn-outline-secondary" onclick="document.getElementById('modalProductQty').stepUp()">+</button>
+                </div>
+                <button id="modalAddToCartBtn" class="btn btn-success flex-grow-1 fw-bold rounded-3">
+                  <i class="bi bi-cart-plus-fill me-1"></i> Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 7: Shopping Cart Functionality (Offcanvas Drawer) -->
+  <div class="offcanvas offcanvas-end rounded-start-4 shadow-lg" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel"><i class="bi bi-bag-check text-success me-2"></i> Your Grocery Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column" id="cartItemsContainer">
+      <!-- Cart items dynamically rendered -->
+    </div>
+    <div class="p-3 bg-light border-top mt-auto">
+      <div class="d-flex justify-content-between mb-2">
+        <span class="text-muted">Subtotal:</span>
+        <span id="cartSubtotal" class="fw-bold">₹0</span>
+      </div>
+      <div class="d-flex justify-content-between mb-3">
+        <span class="text-muted">Estimated Total:</span>
+        <span id="cartTotal" class="fw-bold text-success fs-5">₹0</span>
+      </div>
+      <button class="btn btn-success w-100 py-2 fw-bold rounded-3" onclick="alert('Thank you for ordering with FreshCart Chandigarh! Your order has been placed successfully. Delivery to Chandigarh, Sector 17.')">
+        Proceed to Checkout <i class="bi bi-arrow-right ms-1"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Feedback Popup -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1100;">
+    <div id="cartToast" class="toast align-items-center text-bg-dark border-0 shadow" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">
+          <i class="bi bi-check-circle-fill text-success me-2"></i> <span id="toastMessage">Item added to cart!</span>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task 1: Rich Indian Footer (Fully Customised with Chandigarh Address, Indian Contact & Student Details) -->
+  <footer id="contact" class="bg-dark text-white pt-5 pb-4 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        
+        <!-- Column 1: About & Developer Details -->
+        <div class="col-lg-4 col-md-6">
+          <h4 class="text-success fw-bold mb-3"><i class="bi bi-basket2-fill me-2"></i>APNA STORE  India</h4>
+          <p class="text-secondary small mb-3">
+            Chandigarh's premier online grocery delivery platform providing farm-fresh fruits, vegetables, dairy, snacks, beverages, and daily household items straight to your doorstep.
+          </p>
+          <div class="p-3 bg-secondary bg-opacity-25 rounded-3 border border-secondary border-opacity-50">
+            <h6 class="fw-bold text-warning mb-1"><i class="bi bi-person-badge me-2"></i>Developer & Student Info</h6>
+            <p class="small text-light mb-1"><strong>Developer Name:</strong> Parsh</p>
+            <p class="small text-light mb-1"><strong>Student ID:</strong> PARSH-2026</p>
+            <p class="small text-light mb-0"><strong>Email:</strong> parsh@freshcart.in</p>
+          </div>
+        </div>
+
+        <!-- Column 2: Quick Links & Top Categories -->
+        <div class="col-lg-2 col-md-6">
+          <h6 class="fw-bold text-white mb-3 text-uppercase">Top Categories</h6>
+          <ul class="list-unstyled small text-secondary">
+            <li class="mb-2"><a href="#products" class="text-secondary text-decoration-none hover-white" onclick="filterByCategoryPill('Fruits & Vegetables')"><i class="bi bi-chevron-right me-1 text-success"></i> Fruits & Veggies</a></li>
+            <li class="mb-2"><a href="#products" class="text-secondary text-decoration-none hover-white" onclick="filterByCategoryPill('Dairy Products')"><i class="bi bi-chevron-right me-1 text-success"></i> Dairy Products</a></li>
+            <li class="mb-2"><a href="#products" class="text-secondary text-decoration-none hover-white" onclick="filterByCategoryPill('Snacks')"><i class="bi bi-chevron-right me-1 text-success"></i> Crispy Snacks</a></li>
+            <li class="mb-2"><a href="#products" class="text-secondary text-decoration-none hover-white" onclick="filterByCategoryPill('Beverages')"><i class="bi bi-chevron-right me-1 text-success"></i> Cold Beverages</a></li>
+            <li class="mb-2"><a href="#products" class="text-secondary text-decoration-none hover-white" onclick="filterByCategoryPill('Household Items')"><i class="bi bi-chevron-right me-1 text-success"></i> Household Needs</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Cities We Deliver To -->
+        <div class="col-lg-2 col-md-6">
+          <h6 class="fw-bold text-white mb-3 text-uppercase">Cities We Serve</h6>
+          <ul class="list-unstyled small text-secondary">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-success me-1"></i> Chandigarh (HQ)</li>
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-success me-1"></i> Mohali (SAS Nagar)</li>
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-success me-1"></i> Panchkula</li>
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-success me-1"></i> Zirakpur & Kharar</li>
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-success me-1"></i> Delhi NCR</li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Indian Customer Support & Contact Info -->
+        <div class="col-lg-4 col-md-6">
+          <h6 class="fw-bold text-white mb-3 text-uppercase">Customer Support (India)</h6>
+          <p class="text-secondary small mb-2">
+            <i class="bi bi-telephone-fill text-success me-2 fs-6"></i>
+            <strong>Toll-Free Helpline:</strong> +91 1800-180-2026
+          </p>
+          <p class="text-secondary small mb-2">
+            <i class="bi bi-phone-fill text-success me-2 fs-6"></i>
+            <strong>Mobile Support:</strong> +91 98765-43210
+          </p>
+          <p class="text-secondary small mb-2">
+            <i class="bi bi-envelope-fill text-success me-2 fs-6"></i>
+            <strong>Support Email:</strong> support@freshcart.in
+          </p>
+          <p class="text-secondary small mb-3">
+            <i class="bi bi-building-fill text-success me-2 fs-6"></i>
+            <strong>Address:</strong> Sector 17-C, Commercial Hub, Chandigarh - 160017, India
+          </p>
+          
+          <!-- Accepted Payments -->
+          <div>
+            <span class="small text-light d-block mb-1 fw-semibold">Accepted Payment Modes:</span>
+            <div class="d-flex gap-2 flex-wrap">
+              <span class="badge bg-light text-dark border"><i class="bi bi-qr-code text-primary me-1"></i> UPI / GPay</span>
+              <span class="badge bg-light text-dark border"><i class="bi bi-credit-card text-success me-1"></i> Paytm</span>
+              <span class="badge bg-light text-dark border"><i class="bi bi-bank text-danger me-1"></i> NetBanking</span>
+              <span class="badge bg-light text-dark border"><i class="bi bi-cash-stack text-warning me-1"></i> Cash on Delivery</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="border-secondary my-4">
+
+      <!-- Bottom Bar -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center small text-secondary">
+        <div>
+          &copy; 2026 APNA STORE India. Designed & Developed by <strong>Parsh (ID: PARSH-2026)</strong> for Chandigarh Region. All rights reserved.
+        </div>
+        <div class="d-flex gap-3 fs-5 mt-2 mt-md-0">
+          <a href="#" class="text-secondary hover-white" title="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-secondary hover-white" title="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-secondary hover-white" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-secondary hover-white" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Main Application JS -->
+  <script src="script.js"></script>
+</body>
+</html>
